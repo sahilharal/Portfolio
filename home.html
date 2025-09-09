@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio - Sahil Haral</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    
+    <section class="home" id="home">
+  <header>
+    <nav>
+      <div class="nav-container">
+        <div class="logo-text">MyPortfolio</div>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#project">Project</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+</section>
+
+
+    <main>
+      <section id="about" class="profile">
+        <div class="profile-pic">
+          <img src="profile.JPG" alt="Profile Picture" />
+        </div>
+        <div class="profile-text">
+          <h2>About Me</h2>
+          <h1>Hi, I'm Sahil Haral</h1>
+          <p>
+            I am an MCA student with a solid understanding of programming languages like Java, HTML, CSS, Python, etc. I am eager to learn, work with a team, and contribute to real-world projects in a professional setting.
+          </p>
+        </div>
+      </section>
+
+      <section id="skills" class="skills">
+        <h2>Skills</h2>
+        <div class="grid-container">
+          <div class="item"><i class="fa-brands fa-html5"></i>HTML</div>
+          <div class="item"><i class="fa-brands fa-css3"></i>CSS</div>
+          <div class="item"><i class="fa-brands fa-js"></i>JavaScript</div>
+          <div class="item"><i class="fa-brands fa-java"></i>Java</div>
+          <div class="item"><i class="fa-brands fa-python"></i>Python</div>
+        </div>
+      </section>
+
+      <section id="project" class="projects">
+        <h2>Projects</h2>
+        <div class="project-grid">
+          <div class="project-card">
+            <h2>Core Java</h2>
+            <h3>Airline Ticket Booking System</h3>
+            <p>Built a console-based airline booking system using Java. Allowed users to view, book, and manage First Class and Economy Class seats (1–10). Used arrays and conditional logic to check seat availability and reserve seats.</p>
+          </div>
+          <div class="project-card">
+            <h2>Python</h2>
+            <h3>Quiz Game</h3>
+            <p>Developed a Python quiz game with 5 multiple-choice questions. Implemented user input for selecting answers (a, b, c, or d). Calculated and displayed the final score based on correct answers.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact" id="contact">
+        <h2>Contact</h2>
+        <div class="contact-content">
+          <div class="contact-form">
+            <h3>Let's Connect</h3>
+            <form action="/contact" method="post" id="contactForm">
+              <div class="form-row">
+                <input type="text" name="fname" placeholder="First Name" required />
+                <input type="text" name="lname" placeholder="Last Name" required />
+              </div>
+              <div class="form-row">
+                <input type="email" name="email" placeholder="Email" required />
+                <input type="tel" name="phone" placeholder="Phone" required />
+              </div>
+              <div class="form-row">
+                <textarea name="message" rows="5" placeholder="Your message..." required></textarea>
+              </div>
+              <button type="submit">Submit</button>
+            </form>
+          </div>
+
+          <script>
+            document.getElementById("contactForm").addEventListener("submit", async function (e) {
+              e.preventDefault();
+              const formData = new FormData(this);
+              const data = Object.fromEntries(formData.entries());
+              const res = await fetch("/submit", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(data),
+              });
+              const result = await res.text();
+              alert(result);
+              this.reset();
+            });
+          </script>
+
+          <div class="contact-info">
+            <h3>Contact Info</h3>
+             <div class="social-icons">
+            <p><i class="fa fa-phone"></i> +91 9011218098</p>
+            <p><i class="fa fa-envelope"></i> sahilharal123@gmail.com</p>
+            
+              <p><a href="https://www.linkedin.com/in/sahil-haral-131b021b2" target="_blank"><i class="fa-brands fa-linkedin"></i> LinkedIn</a></p>
+              <p><a href="https://github.com/sahilharal" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a></p>
+              <p><a href="https://www.instagram.com/sahilharal4135/" target="_blank"><i class="fa-brands fa-instagram"></i> Instagram</a></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
